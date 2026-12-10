@@ -1,49 +1,42 @@
-<!-- Head Items -->
+<!-- Introduction -->
+<h1 align="center">Hey, I'm itsmarian.</h1>
+
+<p align="center">
+  <strong>Full-stack developer · Germany</strong>
+</p>
+
+<p align="center">I'm a full-stack developer with a passion for crafting seamless web experiences while focusing on clean and understandable code. I enjoy creating things that make everyday life a little easier and I hope I can do the same for you.
+</p>
+
+<!-- Links -->
 <p align="center">
     <a href="https://itsmarian.dev/" rel="nofollow" style="text-align:center" >
         <img height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/documentation/website_vector.svg">
     </a>
+    &nbsp;
     <a href="https://discord.com/users/860122608682795028" rel="nofollow" style="text-align:center" >
         <img height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/social/discord-singular_vector.svg">
     </a>
 </p>
 
-<!-- Contributions -->
+<!-- GitHub Activity -->
 <p align="center">
-    <img style="display: block; margin-left: auto; margin-right: auto; padding-bottom: 25px;" src="https://github.com/itsmarianmc/itsmarianmc/raw/output/github-contribution-grid-snake-dark.svg" width="100%" />
+    <img width="100%" alt="GitHub Contribution Snake" src="https://github.com/itsmarianmc/itsmarianmc/raw/output/github-contribution-grid-snake-dark.svg" />
 </p>
 
-<!-- GitHub Stats -->
 <p align="center">
-    <img style="display: block; margin-left: auto; margin-right: auto; padding-bottom: 25px;" src="https://github-profile-repo.vercel.app/?username=itsmarianmc&theme=radical&row=1&column=7&no-frame=true" width="100%" />
+    <img width="49%" alt="GitHub Stats" src="https://my-stats-43gk.vercel.app/api?username=itsmarianmc&show_icons=true&rank_icon=percentile&include_all_commits=true&theme=github_dark&bg_color=161b22&title_color=58a6ff&icon_color=58a6ff&text_color=e6edf3&border_color=30363d&border_radius=8&number_format=long&custom_title=GitHub+Stats&card_width=400&card_height=178&disable_animations=true" />
+    &nbsp;
+    <img width="49%" alt="GitHub Streak" src="https://streak-stats.demolab.com/?user=itsmarianmc&theme=github-dark-blue&background=161b22&border=30363d&stroke=30363d&ring=58a6ff&fire=58a6ff&currStreakNum=e6edf3&currStreakLabel=58a6ff&sideNums=e6edf3&sideLabels=8b949e&dates=8b949e&border_radius=8&card_width=400&card_height=178&disable_animations=true" />
 </p>
 
-<!-- About -->
-<img align="left" height="100%" src="https://lanyard.cnrad.dev/api/860122608682795028"/>
+<!-- Discord -->
 <p align="center">
-    <span>Hey there, I am itsmarian</span>.
-    <br>
-    <span>Full-stack developer building things for the web - from sleek frontends to scalable backends. I like clean code, good design, and shipping stuff that just works and makes my (and maybe your) life easier.</span>
-    <br>
-    <span>Learn more about me, my experience and play my projects on</span>
-    <a href="https://itsmarian.dev/" target="_blank">itsmarian.dev</a>
-    <span>!</span>
+    <a href="https://discord.com/users/860122608682795028">
+        <img alt="Discord Presence" src="https://lanyard.cnrad.dev/api/860122608682795028?theme=dark&bg=161b22&borderRadius=8px&animated=false&hideBadges=true" />
+    </a>
 </p>
-<br>
-<br>
-<br>
 
-<!-- WakaTime Stats -->
+<!-- WakaTime -->
 <!--START_SECTION:waka-->
-
-```txt
-From: 02 December 2026 - To: 09 December 2026
-
-Markdown     34 mins               ⣿⣿⣿⣿⣿⣿⣿⣿⣶⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   34.72 %
-Other        30 mins               ⣿⣿⣿⣿⣿⣿⣿⣤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   30.43 %
-Swift        11 mins               ⣿⣿⣶⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   10.97 %
-JavaScript   10 mins               ⣿⣿⣤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   10.11 %
-TypeScript   8 mins                ⣿⣿⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   08.87 %
-```
-
 <!--END_SECTION:waka-->
