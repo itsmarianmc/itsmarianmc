@@ -11,13 +11,13 @@ const themes = {
     bg: '#0c1624', tile: '#111f30', line: '#20344c', fg: '#eaf3ff', muted: '#9eb3cc', copy: '#d8dee4', accent: '#6bb5ff',
     heat: ['#14263b', '#164177', '#205faa', '#2b83de', '#6bb5ff'],
     portrait: ['#14263b', '#193955', '#20537d', '#2a71a8', '#4495d1', '#79bdf0', '#b5e1ff'],
-    languages: ['#f0f3f6', '#d8dee4', '#c9d1d9', '#afb8c1', '#9da7b1', '#8b949e'],
+    languages: ['#6bb5ff', '#68d4e4', '#b3a5ff', '#72c7a6', '#e3b467', '#8ba3bf'],
   },
   light: {
     bg: '#f3f8ff', tile: '#eaf2fe', line: '#d8e6f7', fg: '#132c48', muted: '#486383', copy: '#486383', accent: '#075bb3',
     heat: ['#e1ebf8', '#c4dcf8', '#90bdf0', '#438cdb', '#075bb3'],
     portrait: ['#e1ebf8', '#d2e5fc', '#a8cdf5', '#77b1eb', '#488fd7', '#246db8', '#125395'],
-    languages: ['#24292f', '#424a53', '#57606a', '#6e7781', '#8c959f', '#afb8c1'],
+    languages: ['#0969da', '#087b95', '#6852ae', '#217d65', '#92600a', '#627c9b'],
   },
 };
 
