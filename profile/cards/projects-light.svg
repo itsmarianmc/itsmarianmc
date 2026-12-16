@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="69" viewBox="0 0 1280 69">
+  <style>
+    @font-face{font-family:Profile Mono;src:url(data:font/woff2;base64,d09GMgABAAAAAAWoABAAAAAACqwAAAVOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGigbHhwoBmA/U1RBVEwAehEIColEh2YLJgABNgIkA0gEIAWEKAcgDAcbkghRVHGqyb4u4A6L5c4QHoKwBEeQgoBiM2MvMdbY/Teg2wjsRH20n+hG043n/9kf3z734YMDMMRZk93GISlVlcoshohIROId6dR7OfgfLKGCJBnlkiBIshOWZLPCtDplHhmnbgAwt1vXlqC67fUlHj1gxU0CTwGFzQSUJBJ5CIFe/sMC6NxSoqSAAwxFh+jlnYCAQTjLNv/zv5Dp4tL0NqVjxksVTCzGoVqpdYqVTq0DBaOhzrV8BykdLPQPmCd7APyldoHegeHZHQSTgNKK8dK9XowZF5NmRDBuuXXQtqOqCaK0MAwAc6N01E+XHMpwL8QBzuG2O5KvOuqpI8DefnV2TGwDxZhCODbuWQHcs9pI+fv/Lck5Jnc19D4nVeszVgsXMaowH4X1qOuYbxjhxKnoaEbMF6YRFbMAQUGGfCUf1QAKDeYzCKh4jgLzXd6gtZpIoXHz0fUbSZzQAvoMXmb4KJxx2iknMuRoUVBGvVxv1JhIMgPmAqwH5oHc5MdkCKhRwSQeFDafTcY115MNa/DKuNj4JXGr4lbkLV0So4Tev0eGBX4gi/8d4IWLQweo+SKLD5F5vG0OvUcLJASdOtcqjBQGFEY4BwjJix8QOnLCfPHAIGczPumgwbyROHlA8B1AzCkx1/ra0ELjLQWAg4QTaCKZC8wNBjVIzSjDgFFs2DwwwiyKOIizBcsYYjnKTzs5ISDAP4+3MpUFLeihbk6NwFsKiKPejbJwM7RhoAi2yYDPtBRf2gZyZJP4RAthlt+/ifSmPEcHxiELU1Pzu3cQOXFsSCU1KRFwYWpeLzcykC+VDtdHMPQILUyy6DBvBdGSizF385Jg7ho2S5LGmjsF3XbfYnliLbY+9XwPrDp/vFlj4StZdVbX+JztR9i8geqRbtUGospHHW3qgNo87ncvWbqprSSngavg8ssOZcdmZu+GApKHL+xGPNfSxrxUi55/nbX8W/ZY/8/s9Xx9Iz6YDDlEl9HUtW03b+ocfKKkGZ2z5tWm/M0vuILdfUFSPNawXkzeZOc52yZ+8+q/NH3Wb4BvzWGhury4QfG19Oqq+RjDXuLaoPG6K2T5Yjn9S6sO08YGPeD4rO9R9nydvBR5Vab3/lb+wBRbmZldyby6odIsbdx4ToWcJI01dfE7BVOnxn4AYjLv5Hc+jRU7s3/ZtpO7bzE/4XbankLj9c9B/0ofX1chNaq93ce25bbXMVaxvoL3rabmTvRGmi5wu7kLJvaRdbf1EXjSff419LaW6tZqp0fvSutbZ79kMl3m2mBVdmcaI2zWuYSsnKKVSfTjmyXYEdtQVlalNijpsqcmgtctzzLSC84mb+gYKSPtMXJVea3H4QFfZWN9edZh9fAx/dgH9UOWzXJQhWzayKDWqrfaTrLGS7ZhojY6CDlP2b+R3p8SfBm9cT+yqiLRm9OAggNZHpQ4QU3t2t872BW//VuG5gM8fnj2qH//R/c//7IPaeVs3qFXIPyC5moA4f/aQArN3L2mtYY62ISt4W8CR+36M4NnhiJo+E2A54K59hh1SS/jYY3ChJMa6cdwyyuTHVvdYZdpF9mNbfprW5jdWUpm9TbLTwiT1prQYRfCDHb8r52FsU+fHope5YYpdH6aam4ufiN6OLj5efkMq+A2TDBI4ddrSLU+vfrk4YOsGQTQ/u/SGPkYRYrG8bGrILDzgwaN1+ymUwxSmGhfkM4W9ek3YfABUl10hbWd1rQDdxm85tUZ1CfATaO180Z6p0/fA520TJ7ikrffEE5BkJcfjB2hyqd9cLMCCa0WPD2YxaAQbYABIvpaDB92BgA=) format("woff2");font-weight:500}
+    text{font-family:Profile Mono,Menlo,monospace;font-weight:500}
+    @keyframes reveal{0%,4%{opacity:0}19%,87%{opacity:1}96%,100%{opacity:0}}
+    @keyframes flip{0%,4%{opacity:0;transform:scaleX(.15)}19%,87%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(.15)}}
+    @keyframes drop{0%,4%{opacity:0;transform:translateY(-13px)}19%,87%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(-9px)}}
+    @keyframes trace{0%,4%{transform:scaleY(0)}43%,87%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
+    @keyframes scatter{0%,6%{opacity:.42}21%,91%{opacity:0}100%{opacity:.42}}
+    .reveal,.flip,.drop,.trace,.scatter{animation:reveal 12s ease-in-out infinite both;animation-delay:calc(var(--i,0)*35ms)}
+    .flip{transform-box:fill-box;transform-origin:center;animation-name:flip}
+    .drop{animation-name:drop}.trace{transform-box:fill-box;transform-origin:top;animation-name:trace}.scatter{opacity:0;animation-name:scatter}
+    @media(prefers-reduced-motion:reduce){.reveal,.flip,.drop,.trace,.scatter{animation:none}}
+  </style>
+  <rect x="1" y="1" width="1278" height="67" rx="17" fill="#f3f8ff" stroke="#d8e6f7"/>
+  <rect x="38" y="35" width="10" height="10" rx="3" fill="#075bb3"/><text x="57" y="46" font-size="22" fill="#132c48" text-anchor="start">Check out all projects →</text>
+</svg>
