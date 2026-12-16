@@ -18,18 +18,17 @@
   <img alt="Languages – Swift, JavaScript, TypeScript, HTML, CSS, Python, SQL. Other Technologies – SwiftUI, Xcode, iOS, React, Next.js, SQLite, Node.js, Supabase, Vercel, Git, PostgreSQL, Windows, Linux, Cloudflare, VS Code, GitHub, Docker" src="profile/cards/stack-light.svg" width="100%">
 </picture>
 
-<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
-  <img alt="Public GitHub activity statistics" src="profile/cards/stats-light.svg" width="49%">
+  <img alt="Public GitHub activity statistics" src="profile/cards/stats-light.svg" width="100%">
 </picture>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
-  <img alt="Languages by public repository code size" src="profile/cards/languages-light.svg" width="49%">
+  <img alt="Languages by public repository code size" src="profile/cards/languages-light.svg" width="100%">
 </picture>
-</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
@@ -43,31 +42,29 @@
   <img alt="Projects" src="profile/cards/projects-heading-light.svg" width="100%">
 </picture>
 
-<p align="center">
 <a href="https://projektcity.com"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
-  <img alt="Projekt City · ● ONGOING. A full-featured website for a Minecraft community. Built entirely with vanilla HTML, CSS, and JavaScript - no frameworks. Features a custom multi-language i18n engine, Supabase-backed forms, cookie consent, an admin panel with JWT auth, and a 404 mining minigame. CSS · HTML · JavaScript · Supabase · Vercel" src="profile/cards/project-1-light.svg" width="49%">
+  <img alt="Projekt City · ● ONGOING. A full-featured website for a Minecraft community. Built entirely with vanilla HTML, CSS, and JavaScript - no frameworks. Features a custom multi-language i18n engine, Supabase-backed forms, cookie consent, an admin panel with JWT auth, and a 404 mining minigame. CSS · HTML · JavaScript · Supabase · Vercel" src="profile/cards/project-1-light.svg" width="100%">
 </picture></a>
+
 <a href="https://healthsync.itsmarian.dev/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
-  <img alt="HealthSync · ● ONGOING. Track your daily calories, protein, carbs and fat with HealthSync. Log food by name, barcode or AI photo detection. Sync your data across devices - free and easy. PWA · REST API · Supabase · TypeScript · Vercel" src="profile/cards/project-2-light.svg" width="49%">
+  <img alt="HealthSync · ● ONGOING. Track your daily calories, protein, carbs and fat with HealthSync. Log food by name, barcode or AI photo detection. Sync your data across devices - free and easy. PWA · REST API · Supabase · TypeScript · Vercel" src="profile/cards/project-2-light.svg" width="100%">
 </picture></a>
-</p>
 
-<p align="center">
 <a href="https://github.com/itsmarianmc/shoply"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
-  <img alt="Shoply · ✓ Finished. Shoply is a shared household shopping list built with Next.js and SQLite. It runs as a single container with persistent SQLite storage and does not require an external database. SQL · PWA · TypeScript · Docker · Homelab" src="profile/cards/project-3-light.svg" width="49%">
+  <img alt="Shoply · ✓ Finished. Shoply is a shared household shopping list built with Next.js and SQLite. It runs as a single container with persistent SQLite storage and does not require an external database. SQL · PWA · TypeScript · Docker · Homelab" src="profile/cards/project-3-light.svg" width="100%">
 </picture></a>
+
 <a href="https://github.com/itsmarianmc/TASKS"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg">
-  <img alt="TÆSKS · ● ONGOING. TÆSKS is a personal workspace for tasks, projects, and notes, available on iOS and the web. Capture tasks with Quick Add, organize your work with focused views, and keep your workspace in sync across devices. SwiftUI · iOS · TypeScript · Next.js · Supabase" src="profile/cards/project-4-light.svg" width="49%">
+  <img alt="TÆSKS · ● ONGOING. TÆSKS is a personal workspace for tasks, projects, and notes, available on iOS and the web. Capture tasks with Quick Add, organize your work with focused views, and keep your workspace in sync across devices. SwiftUI · iOS · TypeScript · Next.js · Supabase" src="profile/cards/project-4-light.svg" width="100%">
 </picture></a>
-</p>
 
 <a href="https://projects.itsmarian.dev"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg">
@@ -75,57 +72,16 @@
   <img alt="Check out all projects" src="profile/cards/projects-light.svg" width="100%">
 </picture></a>
 
-<p align="center">
-<a href="https://itsmarian.dev/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg">
-  <img alt="Portfolio" src="profile/cards/link-1-light.svg" width="23%">
-</picture></a>
-<a href="https://discord.com/users/860122608682795028"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg">
-  <img alt="Discord" src="profile/cards/link-2-light.svg" width="23%">
-</picture></a>
-<a href="https://github.com/itsmarianmc"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg">
-  <img alt="GitHub" src="profile/cards/link-3-light.svg" width="23%">
-</picture></a>
-<a href="https://itsmarian.dev/contact"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg">
-  <img alt="Contact" src="profile/cards/link-4-light.svg" width="23%">
-</picture></a>
-</p>
-
-<!-- PROFILE:END -->
+<p><a href="https://discord.com/users/860122608682795028"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/discord-row-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/discord-row-1-light.svg"><img alt="Discord presence and activity" src="profile/cards/discord-row-1-light.svg" width="50%" align="top"></picture></a><a href="https://itsmarian.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="Portfolio" src="profile/cards/link-1-light.svg" width="25%" align="top"></picture></a><a href="https://discord.com/users/860122608682795028"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="Discord" src="profile/cards/link-2-light.svg" width="25%" align="top"></picture></a><br>
+<a href="https://discord.com/users/860122608682795028" aria-hidden="true" tabindex="-1"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/discord-row-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/discord-row-2-light.svg"><img alt="" src="profile/cards/discord-row-2-light.svg" width="50%" align="top"></picture></a><a href="https://github.com/itsmarianmc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img alt="GitHub" src="profile/cards/link-3-light.svg" width="25%" align="top"></picture></a><a href="https://itsmarian.dev/contact"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img alt="Contact" src="profile/cards/link-4-light.svg" width="25%" align="top"></picture></a></p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/itsmarianmc/itsmarianmc/raw/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/itsmarianmc/itsmarianmc/raw/output/github-contribution-grid-snake.svg">
-  <img alt="GitHub Contribution Snake" src="https://github.com/itsmarianmc/itsmarianmc/raw/output/github-contribution-grid-snake.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/wakatime-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/wakatime-light.svg">
+  <img alt="WakaTime coding time and share by language over the last seven days" src="profile/cards/wakatime-light.svg" width="100%">
 </picture>
 
-<p align="center">
-    <a href="https://discord.com/users/860122608682795028">
-        <img alt="Discord Presence" src="https://lanyard.cnrad.dev/api/860122608682795028?theme=dark&bg=161b22&borderRadius=8px&animated=false&hideBadges=true" />
-    </a>
-</p>
-
-<!-- WakaTime -->
-<!--START_SECTION:waka-->
-
-```txt
-From: 07 December 2026 - To: 14 December 2026
-
-Other        2 hrs 38 mins         ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   48.68 %
-Swift        2 hrs 7 mins          ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   39.10 %
-JavaScript   25 mins               ⣿⣿⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   07.70 %
-XML          7 mins                ⣤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   02.45 %
-YAML         3 mins                ⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀   00.94 %
-```
-
-<!--END_SECTION:waka-->
+<!-- PROFILE:END -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">

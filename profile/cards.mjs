@@ -121,13 +121,13 @@ function icon(name, x, y, size, theme) {
   return `<g transform="translate(${x} ${y}) scale(${size / 24})">${body}</g>`;
 }
 
-async function frame(theme, width, height, body) {
+async function frame(theme, width, height, body, viewport = [0, 0, width, height]) {
   const { bg, tile, line, fg, muted, accent } = themes[theme];
   const colors = { tile, line, fg, muted, accent };
   const text = [...body.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)].map((match) => match[1]).join(' ')
     .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
   const woff = (await subsetFont(font, text, { targetFormat: 'woff2' })).toString('base64');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${viewport[2]}" height="${viewport[3]}" viewBox="${viewport.join(' ')}">
   <style>
     @font-face{font-family:Profile Mono;src:url(data:font/woff2;base64,${woff}) format("woff2");font-weight:500}
     text{font-family:Profile Mono,Menlo,monospace;font-weight:500}
@@ -223,25 +223,26 @@ function statsCard(theme, user) {
     contributions.totalCommitContributions, contributions.totalPullRequestContributions, contributions.totalIssueContributions,
     repositories.nodes.reduce((total, repo) => total + repo.stargazerCount, 0), repositories.totalCount,
   ] : [];
-  const base = 312;
+  const base = 238;
+  const step = 19;
   const levels = 9;
   const max = Math.max(1, ...stats.map((count) => Math.log2(count + 1)));
   let body = heading('stats', 'GitHub activity');
   for (const [index, category] of ['Commits', 'PRs', 'Issues', 'Stars', 'Repos'].entries()) {
-    const x = 70 + index * 111;
+    const x = 132 + index * 248;
     const count = stats[index];
     const height = count ? Math.ceil(Math.log2(count + 1) / max * levels) : 0;
     for (let level = 0; level < levels; level++) {
-      const y = base - level * 23;
-      if (!stats.length) body += square(x, y, 20, themes[theme].heat[0]);
-      if (level < height) body += square(x, y, 20, themes[theme].heat[level === height - 1 ? 4 : 3], 'drop', index * 6 + level * 3);
+      const y = base - level * step;
+      if (!stats.length) body += square(x, y, 16, themes[theme].heat[0]);
+      if (level < height) body += square(x, y, 16, themes[theme].heat[level === height - 1 ? 4 : 3], 'drop', index * 6 + level * 3);
     }
-    const numberY = base - Math.max(height - 1, 0) * 23 - 13;
-    body += label(count ?? '–', x + 10, numberY, 22, 'accent', 'middle') + label(category, x + 10, 365, 18, 'muted', 'middle');
+    const numberY = base - (stats.length ? Math.max(height - 1, 0) : levels - 1) * step - 11;
+    body += label(count ?? '–', x + 8, numberY, 27, 'accent', 'middle') + label(category, x + 8, 285, 24, 'muted', 'middle');
   }
-  if (!stats.length) body += label('GitHub data unavailable', 38, 405, 18, 'muted');
-  else if (repositories.totalCount > repositories.nodes.length) body += label(`Stars across ${repositories.nodes.length} scanned repositories`, 38, 405, 16, 'muted');
-  return frame(theme, 630, 432, body);
+  if (!stats.length) body += label('GitHub data unavailable', 38, 318, 18, 'muted');
+  else if (repositories.totalCount > repositories.nodes.length) body += label(`Stars across ${repositories.nodes.length} scanned repositories`, 38, 318, 18, 'muted');
+  return frame(theme, 1280, 340, body);
 }
 
 function languageCard(theme, user) {
@@ -267,18 +268,19 @@ function languageCard(theme, user) {
   const cells = shares.flatMap(({ color, count }) => Array(count).fill(color));
   let body = heading('languages', 'public code by size');
   for (let index = 0; index < 100; index++) {
-    const x = 38 + (index % 10) * 28;
-    const y = 77 + Math.floor(index / 10) * 28;
-    body += square(x, y, 23, themes[theme].heat[0]);
-    if (cells[index]) body += square(x, y, 23, cells[index], 'reveal', Math.floor(index / 2));
+    const x = 38 + (index % 10) * 23;
+    const y = 77 + Math.floor(index / 10) * 23;
+    body += square(x, y, 19, themes[theme].heat[0]);
+    if (cells[index]) body += square(x, y, 19, cells[index], 'reveal', Math.floor(index / 2));
   }
   shares.forEach(({ name, color, count }, index) => {
-    const y = 100 + index * 45;
+    const x = 340 + Math.floor(index / 3) * 463;
+    const y = 114 + (index % 3) * 74;
     const shortName = name.length > 18 ? `${name.slice(0, 17)}…` : name;
-    body += square(342, y - 15, 13, color) + label(shortName, 366, y, 17) + label(`${count}%`, 590, y, 18, 'muted', 'end');
+    body += square(x, y - 17, 15, color) + label(shortName, x + 28, y, 25) + label(`${count}%`, x + 398, y, 24, 'muted', 'end');
   });
-  if (!shares.length) body += label('GitHub language data unavailable', 38, 405, 18, 'muted');
-  return frame(theme, 630, 432, body);
+  if (!shares.length) body += label('GitHub language data unavailable', 340, 114, 22, 'muted');
+  return frame(theme, 1280, 340, body);
 }
 
 function streakCard(theme, calendar) {
@@ -319,19 +321,67 @@ function streakCard(theme, calendar) {
 }
 
 function projectCards(theme, projects) {
-  const projectBodies = projects.map((project) => {
+  return projects.map((project) => {
     const head = icon(project.icon, 38, 35, 29, theme) + label(project.name, 81, 57, 32)
-      + label(project.status, 592, 55, 17, 'muted', 'end');
-    const description = paragraph(project.description, 38, 107, 554, 23);
-    const body = description.svg;
-    const tags = paragraph(project.stack.join(' · '), 38, description.nextY + 15, 554, 18, 'muted');
-    return { head, body, tags: tags.svg, height: tags.nextY + 10 };
+      + label(project.status, 1242, 55, 21, 'muted', 'end');
+    const description = paragraph(project.description, 38, 105, 1204, 25);
+    const tags = paragraph(project.stack.join(' · '), 38, description.nextY + 8, 1204, 20, 'muted');
+    return frame(theme, 1280, tags.nextY + 10, head + description.svg + `<g class="reveal" style="--i:8">${tags.svg}</g>`);
   });
-  return projectBodies.map((project, index) => {
-    const partner = projectBodies[index ^ 1];
-    const rowHeight = Math.max(project.height, partner?.height ?? 0);
-    return frame(theme, 630, rowHeight, project.head + project.body + `<g class="reveal" style="--i:8">${project.tags}</g>`);
+}
+
+function discordCards(theme, presence, rows, rowHeight) {
+  const fit = (text, limit) => {
+    const characters = [...text.replace(/\s+/gu, ' ').trim()];
+    return characters.length <= limit ? characters.join('') : `${characters.slice(0, limit - 1).join('')}…`;
+  };
+  const statuses = {
+    online: ['Online', '#2ea043'],
+    idle: ['Idle', '#bf8700'],
+    dnd: ['Do not disturb', '#da3633'],
+    offline: ['Offline', 'var(--muted)'],
+  };
+  const [status, color] = Object.hasOwn(statuses, presence.status)
+    ? statuses[presence.status] : ['Status unavailable', 'var(--muted)'];
+  const avatar = presence.avatar
+    ? `<defs><clipPath id="discord-avatar"><rect x="38" y="76" width="118" height="118" rx="25"/></clipPath></defs>
+       <image x="38" y="76" width="118" height="118" href="data:image/png;base64,${presence.avatar}" clip-path="url(#discord-avatar)"/>`
+    : icon('Discord', 43, 82, 106, theme);
+  let body = heading('Discord') + avatar + label(fit(presence.name || 'Discord profile', 21), 181, 111, 31);
+  if (presence.username) body += label(fit(`@${presence.username}`, 29), 181, 147, 22, 'muted');
+  body += square(182, 170, 15, color) + label(status, 209, 184, 22, 'muted');
+  if (presence.status) body += label(fit(presence.activity || 'No activity reported', 39), 39, 253, 22);
+  if (presence.details) body += label(fit(presence.details, 45), 39, 280, 19, 'muted');
+  return Array.from({ length: rows }, (_, row) => frame(
+    theme, 628, rowHeight * rows, body, [0, row * rowHeight, 640, rowHeight],
+  ));
+}
+
+function wakatimeCard(theme, stats) {
+  let body = heading('WakaTime', 'Last 7 days');
+  const languages = stats?.languages ?? [];
+  if (stats) body += label(stats.range, 1241, 46, 20, 'muted', 'end');
+  if (!languages.length) {
+    body += label(stats ? 'No coding activity recorded' : 'WakaTime stats unavailable', 38, 101, 22, 'muted');
+  }
+  const count = 40;
+  languages.forEach(({ name, duration, percent }, index) => {
+    const y = 101 + index * 46;
+    const characters = [...name];
+    const shortName = characters.length > 19 ? `${characters.slice(0, 18).join('')}…` : name;
+    body += label(shortName, 38, y, 24) + label(duration, 352, y, 22, 'muted')
+      + label(`${percent.toFixed(2)}%`, 1241, y, 22, 'fg', 'end');
+    for (let column = 0; column < count; column++) {
+      const x = 570 + column * 14;
+      const filled = Math.max(0, Math.min(1, percent * count / 100 - column));
+      body += square(x, y - 15, 11, themes[theme].heat[0]);
+      if (filled > 0) {
+        const width = (11 * filled).toFixed(2);
+        body += `<rect x="${x}" y="${y - 15}" width="${width}" height="11" rx="1" fill="var(--accent)" class="reveal" style="--i:${column + index * 2}"/>`;
+      }
+    }
   });
+  return frame(theme, 1280, 133 + Math.max(0, languages.length - 1) * 46, body);
 }
 
 function footerCard(theme) {
@@ -343,10 +393,13 @@ function footerCard(theme) {
     + `<g class="reveal" style="--i:48">${label('Everything up-to-date', 1238, 89, 21, 'muted', 'end')}</g>`);
 }
 
-export async function renderCards(config, user) {
+export async function renderCards(config, user, presence, wakatime) {
   const pixels = await sharp(fileURLToPath(new URL('avatar.png', import.meta.url))).resize(40, 40, { fit: 'cover' })
     .toColourspace('srgb').ensureAlpha().raw().toBuffer();
   const cards = {};
+  const rows = Math.ceil(config.links.length / 2);
+  const rowHeight = presence && rows === 1 ? 312 : 156;
+  const buttonWidth = presence ? 320 : 640;
   for (const theme of Object.keys(themes)) {
     const jobs = {
       header: headerCard(theme, config, pixels),
@@ -357,15 +410,27 @@ export async function renderCards(config, user) {
       streak: streakCard(theme, user?.contributionsCollection?.contributionCalendar),
       'projects-heading': frame(theme, 1280, 73, heading('projects')),
       projects: frame(theme, 1280, 69, heading('Check out all projects →')),
+      wakatime: wakatimeCard(theme, wakatime),
       footer: footerCard(theme),
     };
     projectCards(theme, config.projects).forEach((job, index) => {
       jobs[`project-${index + 1}`] = job;
     });
     config.links.forEach((link, index) => {
-      const button = icon(link.icon, 26, 22, 38, theme) + label(link.label, 82, 49, 25);
-      jobs[`link-${index + 1}`] = frame(theme, 300, 82, button);
+      const row = Math.floor(index / 2);
+      const height = rowHeight - (rows === 1 ? 0 : 6);
+      const center = (buttonWidth - 6) / 2;
+      const middleY = Math.floor((height - 150) / 2);
+      const button = icon(link.icon, center - 23, 24 + middleY, 46, theme)
+        + label(link.label, center, 116 + middleY, 30, 'fg', 'middle');
+      const viewport = [index % 2 === 0 ? 0 : -6, row === 0 ? 0 : -6, buttonWidth, rowHeight];
+      jobs[`link-${index + 1}`] = frame(theme, buttonWidth - 6, height, button, viewport);
     });
+    if (presence) {
+      discordCards(theme, presence, rows, rowHeight).forEach((job, index) => {
+        jobs[`discord-row-${index + 1}`] = job;
+      });
+    }
     for (const [name, job] of Object.entries(jobs)) cards[`${name}-${theme}`] = await job;
   }
   return cards;

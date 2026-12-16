@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '21 3 * * *'
+    - cron: '8,38 * * * *'
   push:
     branches:
       - main
@@ -26,9 +27,12 @@ jobs:
           cache-dependency-path: profile/package-lock.json
       - run: npm ci --prefix profile
       - run: node profile/fetch.mjs
+        if: github.event.schedule != '8,38 * * * *'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: node profile/render.mjs
+      - run: node profile/render.mjs --refresh-discord
+        env:
+          WAKATIME_API_KEY: ${{ github.event.schedule != '8,38 * * * *' && secrets.WAKATIME_API_KEY || '' }}
       - name: Commit profile changes
         run: |
           git config user.name 'github-actions[bot]'
