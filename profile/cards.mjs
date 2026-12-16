@@ -8,16 +8,16 @@ import subsetFont from 'subset-font';
 const font = await readFile(new URL(import.meta.resolve('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2')));
 const themes = {
   dark: {
-    bg: '#0c1624', tile: '#111f30', line: '#20344c', fg: '#eaf3ff', muted: '#9eb3cc', accent: '#6bb5ff',
+    bg: '#0c1624', tile: '#111f30', line: '#20344c', fg: '#eaf3ff', muted: '#9eb3cc', copy: '#d8dee4', accent: '#6bb5ff',
     heat: ['#14263b', '#164177', '#205faa', '#2b83de', '#6bb5ff'],
     portrait: ['#14263b', '#193955', '#20537d', '#2a71a8', '#4495d1', '#79bdf0', '#b5e1ff'],
-    languages: ['#6bb5ff', '#68d4e4', '#b3a5ff', '#72c7a6', '#e3b467', '#8ba3bf'],
+    languages: ['#f0f3f6', '#d8dee4', '#c9d1d9', '#afb8c1', '#9da7b1', '#8b949e'],
   },
   light: {
-    bg: '#f3f8ff', tile: '#eaf2fe', line: '#d8e6f7', fg: '#132c48', muted: '#486383', accent: '#075bb3',
+    bg: '#f3f8ff', tile: '#eaf2fe', line: '#d8e6f7', fg: '#132c48', muted: '#486383', copy: '#486383', accent: '#075bb3',
     heat: ['#e1ebf8', '#c4dcf8', '#90bdf0', '#438cdb', '#075bb3'],
     portrait: ['#e1ebf8', '#d2e5fc', '#a8cdf5', '#77b1eb', '#488fd7', '#246db8', '#125395'],
-    languages: ['#0969da', '#087b95', '#6852ae', '#217d65', '#92600a', '#627c9b'],
+    languages: ['#24292f', '#424a53', '#57606a', '#6e7781', '#8c959f', '#afb8c1'],
   },
 };
 
@@ -71,7 +71,10 @@ function square(x, y, size, fill, animation = '', delay = 0) {
 }
 
 function label(value, x, y, size = 22, fill = 'fg', anchor = 'start') {
-  return `<text x="${x}" y="${y}" font-size="${size}" fill="var(--${fill})" text-anchor="${anchor}">${escape(value)}</text>`;
+  const fillValue = fill.startsWith('#') || fill.startsWith('var(')
+    ? fill
+    : `var(--${fill})`;
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${fillValue}" text-anchor="${anchor}">${escape(value)}</text>`;
 }
 
 function wrap(value, width, size) {
@@ -122,8 +125,8 @@ function icon(name, x, y, size, theme) {
 }
 
 async function frame(theme, width, height, body, viewport = [0, 0, width, height]) {
-  const { bg, tile, line, fg, muted, accent } = themes[theme];
-  const colors = { tile, line, fg, muted, accent };
+  const { bg, tile, line, fg, muted, copy, accent } = themes[theme];
+  const colors = { tile, line, fg, muted, copy, accent };
   const text = [...body.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)].map((match) => match[1]).join(' ')
     .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
   const woff = (await subsetFont(font, text, { targetFormat: 'woff2' })).toString('base64');
@@ -142,24 +145,25 @@ async function frame(theme, width, height, body, viewport = [0, 0, width, height
     @media(prefers-reduced-motion:reduce){.reveal,.flip,.drop,.trace,.scatter{animation:none}}
   </style>
   <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="17" fill="${bg}" stroke="${line}"/>
-  ${body.replaceAll(/var\(--(tile|line|fg|muted|accent)\)/g, (_, property) => colors[property])}
+  ${body.replaceAll(/var\(--(tile|line|fg|muted|copy|accent)\)/g, (_, property) => colors[property])}
 </svg>\n`;
 }
 
 function headerCard(theme, config, pixels) {
   const palette = themes[theme];
-  const pitch = 9;
+  const resolution = 80;
+  const pitch = 360 / resolution;
   const portrait = [];
-  for (let index = 0; index < 1600; index++) {
-    const column = index % 40;
-    const row = Math.floor(index / 40);
+  for (let index = 0; index < resolution ** 2; index++) {
+    const column = index % resolution;
+    const row = Math.floor(index / resolution);
     const x = 43 + column * pitch;
     const y = 31 + row * pitch;
     const alpha = pixels[index * 4 + 3];
     const shade = Math.min(6, Math.floor((255 - pixels[index * 4]) * 7 / 256));
-    portrait.push(square(x, y, 7.7, palette.portrait[0]));
+    portrait.push(square(x, y, pitch * .85, palette.portrait[0]));
     if (alpha >= 128 && shade > 0) {
-      portrait.push(square(x, y, 7.7, palette.portrait[shade], 'reveal', Math.floor((column + row) / 3)));
+      portrait.push(square(x, y, pitch * .85, palette.portrait[shade], 'reveal', Math.floor((column + row) / 3)));
     }
   }
 
@@ -277,7 +281,8 @@ function languageCard(theme, user) {
     const x = 340 + Math.floor(index / 3) * 463;
     const y = 114 + (index % 3) * 74;
     const shortName = name.length > 18 ? `${name.slice(0, 17)}…` : name;
-    body += square(x, y - 17, 15, color) + label(shortName, x + 28, y, 25) + label(`${count}%`, x + 398, y, 24, 'muted', 'end');
+    body += square(x, y - 17, 15, color) + label(shortName, x + 28, y, 25, color)
+      + label(`${count}%`, x + 398, y, 24, 'muted', 'end');
   });
   if (!shares.length) body += label('GitHub language data unavailable', 340, 114, 22, 'muted');
   return frame(theme, 1280, 340, body);
@@ -320,14 +325,42 @@ function streakCard(theme, calendar) {
   return frame(theme, 1280, 279, body);
 }
 
-function projectCards(theme, projects) {
-  return projects.map((project) => {
-    const head = icon(project.icon, 38, 35, 29, theme) + label(project.name, 81, 57, 32)
-      + label(project.status, 1242, 55, 21, 'muted', 'end');
-    const description = paragraph(project.description, 38, 105, 1204, 25);
-    const tags = paragraph(project.stack.join(' · '), 38, description.nextY + 8, 1204, 20, 'muted');
-    return frame(theme, 1280, tags.nextY + 10, head + description.svg + `<g class="reveal" style="--i:8">${tags.svg}</g>`);
+function projectsCard(theme, projects, username, repositories = []) {
+  const palette = themes[theme];
+  let y = 100;
+  let last = y;
+  const entries = projects.map((project, index) => {
+    const color = palette.languages[index % palette.languages.length];
+    const url = new URL(project.url);
+    const [owner, name] = url.pathname.split('/').filter(Boolean);
+    const repository = url.hostname.toLowerCase() === 'github.com'
+      && owner?.toLowerCase() === username.toLowerCase()
+      ? repositories.find((item) => item.name.toLowerCase() === name?.toLowerCase())
+      : undefined;
+    const commit = repository?.defaultBranchRef?.target;
+    const commitDate = commit?.committedDate?.slice(0, 10) ?? repository?.pushedAt?.slice(0, 10);
+    const activity = repository
+      ? [commitDate && `updated ${commitDate}`, `${repository.stargazerCount} stars`].filter(Boolean)
+      : [];
+    const details = [project.stack.join(' · '), ...activity].join(' · ');
+    const description = paragraph(project.description, 212, y + 34, 1025, 22, 'copy');
+    const metadata = paragraph(details, 212, description.nextY + 7, 1025, 17, 'muted');
+    const entry = `<g class="reveal" style="--i:${index * 8}">${square(40, y - 14, 14, color)}`
+      + label(commit?.oid?.slice(0, 7) ?? '—', 76, y, 20, color)
+      + label(project.name, 212, y, 29)
+      + label(project.status, 1242, y, 19, color, 'end')
+      + description.svg + metadata.svg + '</g>';
+    last = metadata.nextY + 14;
+    if (index < projects.length - 1) {
+      y = last + 38;
+      return entry + `<rect x="76" y="${last}" width="1166" height="1" fill="var(--line)"/>`;
+    }
+    return entry;
   });
+  const branch = `<rect class="trace" x="46" y="92" width="2" height="${Math.max(0, last - 92)}" fill="var(--accent)"/>`;
+  const body = heading('projects', 'latest commits') + branch
+    + (entries.length ? entries.join('') : label('No projects configured', 76, 100, 19, 'muted'));
+  return frame(theme, 1280, last + 16, body);
 }
 
 function discordCards(theme, presence, rows, rowHeight) {
@@ -394,7 +427,8 @@ function footerCard(theme) {
 }
 
 export async function renderCards(config, user, presence, wakatime) {
-  const pixels = await sharp(fileURLToPath(new URL('avatar.png', import.meta.url))).resize(40, 40, { fit: 'cover' })
+  const resolution = 80;
+  const pixels = await sharp(fileURLToPath(new URL('avatar.png', import.meta.url))).resize(resolution, resolution, { fit: 'cover' })
     .toColourspace('srgb').ensureAlpha().raw().toBuffer();
   const cards = {};
   const rows = Math.ceil(config.links.length / 2);
@@ -408,14 +442,11 @@ export async function renderCards(config, user, presence, wakatime) {
       stats: statsCard(theme, user),
       languages: languageCard(theme, user),
       streak: streakCard(theme, user?.contributionsCollection?.contributionCalendar),
-      'projects-heading': frame(theme, 1280, 73, heading('projects')),
+      'projects-list': projectsCard(theme, config.projects, config.username, user?.repositories?.nodes),
       projects: frame(theme, 1280, 69, heading('Check out all projects →')),
       wakatime: wakatimeCard(theme, wakatime),
       footer: footerCard(theme),
     };
-    projectCards(theme, config.projects).forEach((job, index) => {
-      jobs[`project-${index + 1}`] = job;
-    });
     config.links.forEach((link, index) => {
       const row = Math.floor(index / 2);
       const height = rowHeight - (rows === 1 ? 0 : 6);

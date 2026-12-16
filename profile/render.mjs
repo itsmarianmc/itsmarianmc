@@ -60,7 +60,7 @@ function picture({ dark, light }, alt, url, width) {
     '<picture>',
     `  <source media="(prefers-color-scheme: dark)" srcset="${escape(dark)}">`,
     `  <source media="(prefers-color-scheme: light)" srcset="${escape(light)}">`,
-    `  <img alt="${escape(alt)}" src="${escape(light)}" width="${width ?? '100%'}"${width ? ' align="top"' : ''}>`,
+    `  <img alt="${escape(alt)}" src="${escape(dark)}" width="${width ?? '100%'}"${width ? ' align="top"' : ''}>`,
     '</picture>',
   ].map((line) => width ? line.trim() : line).join(width ? '' : '\n');
   const decorative = alt ? '' : ' aria-hidden="true" tabindex="-1"';
@@ -88,10 +88,9 @@ function socialGrid(links) {
   return rows.length ? `<p>${rows.join('<br>\n')}</p>` : '';
 }
 
-const projectCards = config.projects.map((project, index) => {
-  const alt = `${project.name} · ${project.status}. ${project.description} ${project.stack.join(' · ')}`;
-  return card(`project-${index + 1}`, alt, project.url);
-});
+const projectsAlt = config.projects
+  .map((project) => `${project.name} · ${project.status}. ${project.description} ${project.stack.join(' · ')}`)
+  .join('. ');
 
 const stackAlt = Object.entries(config.stack).map(([name, tools]) => `${name} – ${tools.join(', ')}`).join('. ');
 const sections = [
@@ -102,8 +101,7 @@ const sections = [
   card('stats', 'Public GitHub activity statistics'),
   card('languages', 'Languages by public repository code size'),
   card('streak', 'GitHub contributions over the past year, including current and longest streaks'),
-  card('projects-heading', 'Projects'),
-  ...projectCards,
+  card('projects-list', projectsAlt),
   card('projects', 'Check out all projects', config.projectsUrl),
   socialGrid(config.links),
   card('wakatime', 'WakaTime coding time and share by language over the last seven days'),
