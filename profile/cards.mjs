@@ -414,7 +414,8 @@ function wakatimeCard(theme, stats) {
       }
     }
   });
-  return frame(theme, 1280, 133 + Math.max(0, languages.length - 1) * 46, body);
+  const height = 133 + Math.max(0, languages.length - 1) * 46;
+  return frame(theme, 1280, height, body, [0, -6, 1280, height + 6]);
 }
 
 function footerCard(theme) {

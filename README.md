@@ -1,62 +1,51 @@
-<!-- PROFILE:START -->
-
+<!-- PROFILE:START --><br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
   <img alt="Hey, I'm itsmarian 👋 I'm a student based in Schifferstadt, Germany. Full-stack developer building things for the web - from sleek frontends to scalable backends. I like clean code, good design, and shipping stuff that just works and makes my (and maybe your) life easier." src="profile/cards/header-dark.svg" width="100%">
-</picture>
-
+</picture><br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
   <img alt="I'm a full-stack developer with a passion for crafting seamless web experiences. My journey started with simple web builders at the age of 12 and evolved into a deep dive into web development, Node.js, and databases. I thrive on building everything from community platforms to personal projects, always focusing on clean and understandable code. I contribute to open source projects like PreMiD and also create my own tools and apps to create value and solve problems in my daily life. When I'm not coding, you can find me watching movies on my Jellyfin, playing games or just hanging out with friends. My project &quot;Projekt City&quot; is a great example of my work with my friend &quot;SuffixHD&quot; which combines my love for web development and gaming into a vibrant Minecraft community platform." src="profile/cards/about-dark.svg" width="100%">
-</picture>
-
+</picture><br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg">
   <img alt="Languages – Swift, JavaScript, TypeScript, HTML, CSS, Python, SQL. Other Technologies – SwiftUI, Xcode, iOS, React, Next.js, SQLite, Node.js, Supabase, Vercel, Git, PostgreSQL, Windows, Linux, Cloudflare, VS Code, GitHub, Docker" src="profile/cards/stack-dark.svg" width="100%">
-</picture>
-
+</picture><br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
   <img alt="Public GitHub activity statistics" src="profile/cards/stats-dark.svg" width="100%">
-</picture>
-
+</picture><br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
   <img alt="Languages by public repository code size" src="profile/cards/languages-dark.svg" width="100%">
-</picture>
-
+</picture><br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
   <img alt="GitHub contributions over the past year, including current and longest streaks" src="profile/cards/streak-dark.svg" width="100%">
-</picture>
-
+</picture><br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-list-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-list-light.svg">
   <img alt="Projekt City · ● ONGOING. A full-featured website for a Minecraft community. Built entirely with vanilla HTML, CSS, and JavaScript - no frameworks. Features a custom multi-language i18n engine, Supabase-backed forms, cookie consent, an admin panel with JWT auth, and a 404 mining minigame. CSS · HTML · JavaScript · Supabase · Vercel. HealthSync · ● ONGOING. Track your daily calories, protein, carbs and fat with HealthSync. Log food by name, barcode or AI photo detection. Sync your data across devices - free and easy. PWA · REST API · Supabase · TypeScript · Vercel. Shoply · ✓ Finished. Shoply is a shared household shopping list built with Next.js and SQLite. It runs as a single container with persistent SQLite storage and does not require an external database. SQL · PWA · TypeScript · Docker · Homelab. TÆSKS · ● ONGOING. TÆSKS is a personal workspace for tasks, projects, and notes, available on iOS and the web. Capture tasks with Quick Add, organize your work with focused views, and keep your workspace in sync across devices. SwiftUI · iOS · TypeScript · Next.js · Supabase" src="profile/cards/projects-list-dark.svg" width="100%">
-</picture>
-
+</picture><br>
 <a href="https://projects.itsmarian.dev"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg">
   <img alt="Check out all projects" src="profile/cards/projects-dark.svg" width="100%">
-</picture></a>
-
-<p><a href="https://discord.com/users/860122608682795028"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/discord-row-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/discord-row-1-light.svg"><img alt="Discord presence and activity" src="profile/cards/discord-row-1-dark.svg" width="50%" align="top"></picture></a><a href="https://itsmarian.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="Portfolio" src="profile/cards/link-1-dark.svg" width="25%" align="top"></picture></a><a href="https://discord.com/users/860122608682795028"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="Discord" src="profile/cards/link-2-dark.svg" width="25%" align="top"></picture></a><br>
-<a href="https://discord.com/users/860122608682795028" aria-hidden="true" tabindex="-1"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/discord-row-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/discord-row-2-light.svg"><img alt="" src="profile/cards/discord-row-2-dark.svg" width="50%" align="top"></picture></a><a href="https://github.com/itsmarianmc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img alt="GitHub" src="profile/cards/link-3-dark.svg" width="25%" align="top"></picture></a><a href="https://itsmarian.dev/contact"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img alt="Contact" src="profile/cards/link-4-dark.svg" width="25%" align="top"></picture></a></p>
-
+</picture></a><br>
+<a href="https://discord.com/users/860122608682795028"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/discord-row-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/discord-row-1-light.svg"><img alt="Discord presence and activity" src="profile/cards/discord-row-1-dark.svg" width="50%" align="top"></picture></a><a href="https://itsmarian.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="Portfolio" src="profile/cards/link-1-dark.svg" width="25%" align="top"></picture></a><a href="https://discord.com/users/860122608682795028"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="Discord" src="profile/cards/link-2-dark.svg" width="25%" align="top"></picture></a><br>
+<a href="https://discord.com/users/860122608682795028" aria-hidden="true" tabindex="-1"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/discord-row-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/discord-row-2-light.svg"><img alt="" src="profile/cards/discord-row-2-dark.svg" width="50%" align="top"></picture></a><a href="https://github.com/itsmarianmc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img alt="GitHub" src="profile/cards/link-3-dark.svg" width="25%" align="top"></picture></a><a href="https://itsmarian.dev/contact"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img alt="Contact" src="profile/cards/link-4-dark.svg" width="25%" align="top"></picture></a><br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/wakatime-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/wakatime-light.svg">
   <img alt="WakaTime coding time and share by language over the last seven days" src="profile/cards/wakatime-dark.svg" width="100%">
-</picture>
-
+</picture><br>
 <!-- PROFILE:END -->
 
 <picture>

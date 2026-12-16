@@ -85,7 +85,7 @@ function socialGrid(links) {
     }
     rows.push(cells.join(''));
   }
-  return rows.length ? `<p>${rows.join('<br>\n')}</p>` : '';
+  return rows.length ? rows.join('<br>\n') : '';
 }
 
 const projectsAlt = config.projects
@@ -107,6 +107,6 @@ const sections = [
   card('wakatime', 'WakaTime coding time and share by language over the last seven days'),
   '<!-- PROFILE:END -->',
 ];
-const updated = readme.replace(profileSection, () => sections.join('\n\n'));
+const updated = readme.replace(profileSection, () => sections.join('<br>\n'));
 if (updated !== readme) await writeFile(readmePath, updated);
 console.log('Rendered profile cards and updated the profile section in README.md.');
